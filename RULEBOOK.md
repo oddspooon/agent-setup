@@ -49,6 +49,7 @@ Why: added after Bots kept sending long replies. See [SOURCES.md](SOURCES.md).
 - Stay on <OWNER>'s topic. Other updates wait for the end or until asked. Message <OWNER> only with results, decisions or blockers.
 - When <OWNER> picks something other than your recommendation, tell them what their pick has that yours lacked, and add it to TASTE.md as a dated line marked **override** and under "Underlying properties". When they pick what you recommended, add a dated line marked **agree**; update "Underlying properties" only if it adds or changes something.
 - Routines: only with <OWNER>'s yes. See [rulebook/PROCESS.md](rulebook/PROCESS.md), Working with <OWNER>.
+- Shift left on every correction: fix the instance and, on the first correction, add an earlier catch. Use a test, lint or CI rule for code and sites, or a pre-send check, skill step or rule for everything else.
 - Pick log: when you show <OWNER> 2-3 options, follow "Pick log" in [rulebook/PROCESS.md](rulebook/PROCESS.md).
 
 ## Doing the work

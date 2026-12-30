@@ -91,6 +91,6 @@ The rules keep improving through this loop and through the owner's corrections. 
 - **How to judge ideas:** [PRINCIPLES.md](PRINCIPLES.md). How to reason: [how the owner thinks](skills/how-the-owner-thinks/SKILL.md).
 - **Preferences:** [TASTE.md](TASTE.md), including the underlying properties behind the owner's picks.
 - **A repeatable job:** a skill in [skills/](skills/).
-- **A mistake that happens twice:** an automatic check (test, lint or CI rule), as in [rulebook/CODING.md](rulebook/CODING.md#hand-off-pattern).
+- **Every correction:** shift left on the first one by adding an automatic check (test, lint or CI rule), as in [rulebook/CODING.md](rulebook/CODING.md#hand-off-pattern). The same mistake twice in a repo gets a stronger fix.
 
 Rules that always apply then go into the generated [profiles](profiles/README.md). [SOURCES.md](SOURCES.md) records where each rule came from.

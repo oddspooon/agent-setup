@@ -24,7 +24,7 @@ Rules around it:
 - **Hard stop:** stop changes that weaken tests, thresholds, CI or deploys. Go on only after <OWNER>'s yes. Never approve for them.
 - **Two failed fix rounds:** leave the PR open and tell <OWNER> what failed.
 - **Checking by hand:** run the checker on a clean throwaway worktree. Its verdict must come from things that ran. An opinion alone is a note, not a FAIL.
-- When the same problem shows up twice, turn it into an automatic check (test, lint or CI rule), not another written rule.
+- Shift left on every correction: the first time, fix the instance and turn it into an automatic check (test, lint or CI rule), not another written rule. If the same mistake happens twice in a repo, add a stronger fix.
 - Every repo keeps a way to verify it and a saved baseline of speed and behavior numbers.
 - **Keys:** a worker gets only the credentials its task names.
 - Never force-push or rewrite `main`.
