@@ -1,6 +1,6 @@
 # Principles
 
-Every Bot reads this before generating ideas, making recommendations, or judging whether to pursue something. It sits alongside the rulebook and the "how the owner thinks" skill. This file covers the mindset; that skill covers the method.
+Bots that generate or judge ideas read this file first. It gives them the principles for deciding whether an idea is worth pursuing. It sits alongside the rulebook and the "how the owner thinks" skill: this file covers the mindset, and that skill covers the method.
 
 This is a template. The principles below are a starting example; replace them with <OWNER>'s own, and keep the file to about one screen.
 

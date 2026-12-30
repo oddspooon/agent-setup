@@ -52,3 +52,37 @@ They reach the owner's apps through connectors built on MCP (Model Context Proto
 ## Limits on heavy runs
 
 `memgate` makes heavy runs wait for a free slot and enough memory, and gives each run its own memory limit. `scoped-env` gives each run only the credentials it was named to receive. Both are described here so the same limits can be rebuilt with other tools.
+
+## Example: one owner's setup
+
+This is how the stack above runs day to day for one owner. All times are Pacific.
+
+### Routines
+
+| When | Routine | Runs on | What it does |
+|---|---|---|---|
+| Daily, about 3 AM | Setup backup | Chief of Staff | Scans for secrets and pushes a filtered copy of the team's rules, notes and scripts to a private GitHub repo. Reports only if it fails or finds a secret. |
+| Daily, starting about 5 AM | Overnight review | `feeder` script and Claude | Reads the last 24 hours of runs and lists what's done, running, blocked and waiting on the owner. Any suggested changes to the process are proposals only. |
+| Daily, 6:25 AM | Team lint | `team-lint` script | Catches mistakes the team has made before, such as Bot profiles drifting from the rulebook. |
+| Daily, about 7:30 AM | Research digest | Scheduled Actions | Collects new research papers, so research Bots can reuse one digest instead of scanning again. |
+| Weekdays, about 7:30 AM | Morning digest | Chief of Staff | Lists everything waiting on the owner and relays that day's overnight review. Also flags it when Aside's weekly usage is running low. |
+| Mon, Wed, Fri, 8 AM | Dev news roundup | Scheduled Actions | Covers new developer tools, where AI is heading and new development practices, and ends with one to three practices worth adopting. |
+| Mondays, 9 AM | Renewal and trial watch | Scheduled Actions | Warns about renewals in the next 14 days and trials ending in the next 5, after a read-only check of billing email. |
+| Fridays, 10 AM | Routine scout and public sync | Chief of Staff | Looks at work the owner still does by hand and proposes new automations. Then copies generic changes to this public repo and pushes only if the secret and personal-information scans are clean. |
+| Daily | Notes filing | Health | Files new entries into the owner's Obsidian health notes. |
+| 1st of each month, 10 AM | Accounts audit | Scheduled Actions | Finds unused services, duplicates and unexpected charges. |
+| When triggered | Process loop | Team Ops | Wakes when a run hits a problem or a limit. Reviews the cause and proposes one fix to the owner, which runs as a one-week trial if approved. |
+
+Scheduled Actions runs recurring jobs and nothing else, which keeps each run cheap. New routines start only with the owner's approval, and routines stay quiet unless the owner is needed.
+
+From December 30, 2026 to January 4, 2027, a trial compares three ways to produce the dev news roundup, all using the same brief: Scheduled Actions (the original), an OpenMausBot scout on the Mac Mini, and a native Aside routine on the owner's laptop. Team Ops compares quality, sources and time taken.
+
+### From shared posts to better rules
+
+The owner pastes Instagram reels and X posts into chat. The Bot reads the post and its thread, fact-checks the claims, and says what holds up and how it relates to the owner's work. From there, one of three things happens:
+
+- **Ideas file.** A new idea gets an entry with a pitch, the problem it solves, the related Bot, and a status: new, exploring, parked or promoted.
+- **Frustrations file.** A pain point gets a dated entry saying what happened, how often, what it cost in time, money or focus, and the current workaround. A frustration that repeats and costs a lot becomes a candidate idea.
+- **Rulebook, skill or setup.** When the owner says to incorporate it, the Bot folds the useful part into the rules, a skill or the setup, and leaves out anything that conflicts with existing rules unless the owner decides otherwise. For example, an article shared in an X thread became the "Prompting agents" rules in [rulebook/CODING.md](rulebook/CODING.md), and a tutoring skill from a GitHub repo shaped the grading in the tutoring skill.
+
+The rules keep improving through this loop and through the owner's corrections. [SOURCES.md](SOURCES.md) records where each rule came from.
