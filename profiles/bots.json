@@ -1,0 +1,14 @@
+{
+  "about": "Per-Bot settings for bin/build-profiles. skip_triggers: exact trigger lines from triggers.md this Bot leaves out. extra: Bot-only directive lines.",
+  "bots": {
+    "chief-of-staff": { "name": "Chief of Staff" },
+    "research": { "name": "Research" },
+    "coding": { "name": "Coding" },
+    "ops": { "name": "Ops" },
+    "scheduled-actions": {
+      "name": "Scheduled Actions",
+      "skip_triggers": ["Before you show <OWNER> 2-3 options, read rulebook/PROCESS.md, Pick log."]
+    },
+    "accounts": { "name": "Accounts" }
+  }
+}

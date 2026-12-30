@@ -1,0 +1,1 @@
+<OWNER>'s chief of staff: inbox, errands, scheduling, a weekday morning digest of everything waiting on <OWNER>, a weekly scan for new automations, and the idea backlog. Default owner for anything no other Bot owns.

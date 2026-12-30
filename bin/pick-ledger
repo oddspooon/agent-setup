@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""pick-ledger: small append-only log of the owner's picks between 2-3 options, with predictions made before the pick.
+
+  pick-ledger init
+  pick-ledger guess --bot B --area A --question Q --option X --option Y [--option Z] [--recommend A]
+                    --none A:0.5 --generic B:0.6 --own A:0.7 --isolated yes
+  pick-ledger pick ID --choice A [--words "..."] [--new-info]
+  pick-ledger reverse ID [--note "..."]
+  pick-ledger missed --bot B --area A [--reason "..."]
+  pick-ledger pending [--bot B]
+  pick-ledger score [--cards N]
+
+Options are labeled A, B, C in the order given. "none" means "none of these"; "other" means the owner
+combined options or chose something not offered. Confidence is 0 to 1.
+Data lives in pick-ledger/data/ (or $PICK_LEDGER_DIR). Standard library only. See pick-ledger/PROTOCOL.md.
+"""
+import argparse
+import contextlib
+import fcntl
+import hashlib
+import json
+import os
+import sys
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent / "pick-ledger"
+PROTOCOL = HERE / "PROTOCOL.md"
+ARMS = ("none", "generic", "own")
+TARGET = 60          # picks scored for the verdict
+MIN_COVERAGE = 0.8   # share of eligible decision cards that must have been logged
+LABELS = ("A", "B", "C")
+
+
+def data_dir():
+    return Path(os.environ.get("PICK_LEDGER_DIR", HERE / "data"))
+
+
+def ledger_path():
+    return data_dir() / "ledger.jsonl"
+
+
+def fail(msg):
+    print(f"pick-ledger: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+@contextlib.contextmanager
+def locked():
+    data_dir().mkdir(parents=True, exist_ok=True)
+    with open(data_dir() / ".lock", "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
+
+
+def protocol_hash():
+    return hashlib.sha256(PROTOCOL.read_bytes()).hexdigest()
+
+
+def check_frozen():
+    lock = data_dir() / "protocol.sha256"
+    if not lock.exists():
+        fail("ledger not initialized; run: pick-ledger init")
+    if lock.read_text().strip() != protocol_hash():
+        fail("PROTOCOL.md differs from the frozen version. Restore it, or start a new test with a new data folder.")
+
+
+def read_all():
+    p = ledger_path()
+    if not p.exists():
+        return []
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+
+
+def append(entry):
+    entry = {"ts": now(), **entry}
+    with open(ledger_path(), "a") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def decisions(entries):
+    d = {}
+    for e in entries:
+        if e["type"] == "guess":
+            d[e["id"]] = {"guess": e, "pick": None, "reversals": []}
+        elif e["type"] == "pick" and e["id"] in d:
+            d[e["id"]]["pick"] = e
+        elif e["type"] == "reverse" and e["id"] in d:
+            d[e["id"]]["reversals"].append(e)
+    return d
+
+
+def parse_pred(text, labels):
+    try:
+        choice, conf = text.split(":", 1)
+        conf = float(conf)
+    except ValueError:
+        fail(f"prediction must look like A:0.7, got {text!r}")
+    choice = choice.strip()
+    if choice not in labels:
+        fail(f"predicted choice {choice!r} is not one of {', '.join(labels)}")
+    if not 0 <= conf <= 1:
+        fail("confidence must be between 0 and 1")
+    return {"choice": choice, "confidence": conf}
+
+
+def cmd_init(a):
+    with locked():
+        lock = data_dir() / "protocol.sha256"
+        if lock.exists():
+            fail("already initialized")
+        lock.write_text(protocol_hash() + "\n")
+    print(f"initialized {data_dir()}")
+
+
+def cmd_guess(a):
+    check_frozen()
+    if not 2 <= len(a.option) <= 3:
+        fail("give 2 or 3 --option values")
+    if a.isolated != "yes":
+        fail("predictions must come from fresh, independent predictors (--isolated yes)")
+    labels = list(LABELS[: len(a.option)]) + ["none"]
+    if a.recommend and a.recommend not in labels:
+        fail("--recommend must be an option label or none")
+    preds = {arm: parse_pred(getattr(a, arm), labels) for arm in ARMS}
+    did = "p-" + uuid.uuid4().hex[:8]
+    with locked():
+        append({"type": "guess", "id": did, "bot": a.bot, "area": a.area, "question": a.question,
+                "options": dict(zip(LABELS, a.option)), "recommend": a.recommend, "predictions": preds})
+    print(did)
+
+
+def cmd_pick(a):
+    check_frozen()
+    with locked():
+        d = decisions(read_all())
+        if a.id not in d:
+            fail(f"unknown decision {a.id}")
+        if d[a.id]["pick"]:
+            fail(f"{a.id} already has a pick; record a change with reverse")
+        labels = list(d[a.id]["guess"]["options"]) + ["none", "other"]
+        if a.choice not in labels:
+            fail(f"--choice must be one of {', '.join(labels)}")
+        append({"type": "pick", "id": a.id, "choice": a.choice, "words": a.words, "new_info": a.new_info})
+    print(f"recorded {a.id} = {a.choice}")
+
+
+def cmd_reverse(a):
+    check_frozen()
+    with locked():
+        d = decisions(read_all())
+        if a.id not in d or not d[a.id]["pick"]:
+            fail(f"{a.id} has no recorded pick")
+        append({"type": "reverse", "id": a.id, "note": a.note})
+    print(f"recorded reversal of {a.id}; the score keeps the original pick")
+
+
+def cmd_missed(a):
+    check_frozen()
+    with locked():
+        append({"type": "missed", "bot": a.bot, "area": a.area, "reason": a.reason})
+    print("recorded missed card")
+
+
+def cmd_pending(a):
+    check_frozen()
+    for did, d in decisions(read_all()).items():
+        if d["pick"] is None and (not a.bot or d["guess"]["bot"] == a.bot):
+            print(f"{did}  {d['guess']['bot']}  {d['guess']['area']}  {d['guess']['question']}")
+
+
+def cmd_score(a):
+    check_frozen()
+    entries = read_all()
+    picks = [e for e in entries if e["type"] == "pick"]
+    missed = sum(1 for e in entries if e["type"] == "missed")
+    d = decisions(entries)
+    scored_ids = [e["id"] for e in picks][:TARGET]
+    print(f"picks recorded: {len(picks)} (scored for the verdict: {len(scored_ids)} of {TARGET}); missed cards: {missed}")
+    if len(scored_ids) < TARGET:
+        print("counts only until the target is reached, so interim results do not influence the test")
+        return
+    hits = {arm: 0 for arm in ARMS}
+    for did in scored_ids:
+        choice = d[did]["pick"]["choice"]
+        for arm in ARMS:
+            if d[did]["guess"]["predictions"][arm]["choice"] == choice:
+                hits[arm] += 1
+    rate = {arm: hits[arm] / TARGET for arm in ARMS}
+    for arm in ARMS:
+        print(f"{arm:8} hits {hits[arm]:2}/{TARGET}  rate {rate[arm]:.0%}")
+    own_vs_none = hits["own"] - hits["none"]
+    own_vs_generic = hits["own"] - hits["generic"]
+    if own_vs_none >= 9 and own_vs_generic >= 6:
+        verdict = "pass"
+    elif own_vs_none <= 3 or own_vs_generic <= 0:
+        verdict = "stop"
+    else:
+        verdict = "in between (not a pass)"
+    if a.cards is None:
+        print(f"verdict: {verdict}, coverage unknown (give --cards N, the eligible decision cards)")
+        return
+    logged = len(scored_ids)
+    coverage = logged / a.cards if a.cards else 0
+    print(f"coverage: {logged}/{a.cards} = {coverage:.0%}")
+    if coverage < MIN_COVERAGE:
+        print(f"verdict: incomplete (coverage below {MIN_COVERAGE:.0%}); the measured result was: {verdict}")
+    else:
+        print(f"verdict: {verdict}")
+
+
+def main():
+    p = argparse.ArgumentParser(prog="pick-ledger", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
+    g = sub.add_parser("guess")
+    g.add_argument("--bot", required=True)
+    g.add_argument("--area", required=True)
+    g.add_argument("--question", required=True)
+    g.add_argument("--option", action="append", required=True)
+    g.add_argument("--recommend")
+    for arm in ARMS:
+        g.add_argument(f"--{arm}", required=True, help="prediction as LABEL:CONFIDENCE")
+    g.add_argument("--isolated", required=True)
+    k = sub.add_parser("pick")
+    k.add_argument("id")
+    k.add_argument("--choice", required=True)
+    k.add_argument("--words", default="")
+    k.add_argument("--new-info", action="store_true")
+    r = sub.add_parser("reverse")
+    r.add_argument("id")
+    r.add_argument("--note", default="")
+    m = sub.add_parser("missed")
+    m.add_argument("--bot", required=True)
+    m.add_argument("--area", required=True)
+    m.add_argument("--reason", default="")
+    pe = sub.add_parser("pending")
+    pe.add_argument("--bot")
+    s = sub.add_parser("score")
+    s.add_argument("--cards", type=int)
+    a = p.parse_args()
+    {"init": cmd_init, "guess": cmd_guess, "pick": cmd_pick, "reverse": cmd_reverse,
+     "missed": cmd_missed, "pending": cmd_pending, "score": cmd_score}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()
