@@ -31,7 +31,7 @@ bin/pick-ledger score
 bin/pick-ledger score --cards 70
 ```
 
-`--cards` is the total number of eligible decision cards from all Bots up to the 60th pick, including cards never logged. If <OWNER> adds new information, add `--new-info` to `pick`. If they combine options or choose something not offered, use `--choice other` with their words.
+`--cards` is the total number of eligible decision cards from all Bots, from the start of the test until the 60th pick was recorded, including cards still unanswered at that moment and cards never logged. Coverage is the decisions logged in that window divided by `--cards`. Without `--cards`, or below 80%, the verdict is incomplete. A `--cards` smaller than the decisions recorded in the window is rejected. If <OWNER> adds new information, add `--new-info` to `pick`. If they combine options or choose something not offered, use `--choice other` with their words.
 
 ## Weekly learning
 

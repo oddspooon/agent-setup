@@ -12,7 +12,8 @@
 
 Options are labeled A, B, C in the order given. "none" means "none of these"; "other" means the owner
 combined options or chose something not offered. Confidence is 0 to 1.
-Data lives in pick-ledger/data/ (or $PICK_LEDGER_DIR). Standard library only. See pick-ledger/PROTOCOL.md.
+Data lives in pick-ledger/data/ (or $PICK_LEDGER_DIR). Standard library only; file locking uses fcntl, so it
+needs a Unix-like system (Linux, macOS, BSD or WSL). See pick-ledger/PROTOCOL.md.
 """
 import argparse
 import contextlib
@@ -202,14 +203,22 @@ def cmd_score(a):
         verdict = "stop"
     else:
         verdict = "in between (not a pass)"
+    # Coverage window: from the start of the ledger through the 60th recorded pick.
+    cutoff = next(i for i, e in enumerate(entries) if e["type"] == "pick" and e["id"] == scored_ids[-1])
+    window = entries[: cutoff + 1]
+    logged = sum(1 for e in window if e["type"] == "guess")
+    missed_window = sum(1 for e in window if e["type"] == "missed")
     if a.cards is None:
-        print(f"verdict: {verdict}, coverage unknown (give --cards N, the eligible decision cards)")
+        print(f"coverage: unknown ({logged} logged decisions and {missed_window} missed cards in the window)")
+        print("give --cards N: all eligible decision cards from every Bot up to the 60th recorded pick, including unanswered and never-logged cards")
+        print(f"verdict: incomplete (coverage unknown); the hit-rate bars alone would give: {verdict}")
         return
-    logged = len(scored_ids)
-    coverage = logged / a.cards if a.cards else 0
-    print(f"coverage: {logged}/{a.cards} = {coverage:.0%}")
+    if a.cards < logged + missed_window:
+        fail(f"--cards {a.cards} is smaller than the {logged + missed_window} decisions recorded in the window")
+    coverage = logged / a.cards
+    print(f"coverage: {logged}/{a.cards} = {coverage:.0%} (logged decisions through the 60th pick; minimum {MIN_COVERAGE:.0%})")
     if coverage < MIN_COVERAGE:
-        print(f"verdict: incomplete (coverage below {MIN_COVERAGE:.0%}); the measured result was: {verdict}")
+        print(f"verdict: incomplete (coverage below {MIN_COVERAGE:.0%}); the hit-rate bars alone would give: {verdict}")
     else:
         print(f"verdict: {verdict}")
 

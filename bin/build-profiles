@@ -49,7 +49,9 @@ def load():
 def render(bot_id, conf, shared, triggers):
     bot = conf[bot_id]
     role_file = SRC / "roles" / f"{bot_id}.md"
-    role = " ".join(role_file.read_text().split()) if role_file.exists() else ""
+    if not role_file.is_file():
+        raise SystemExit(f"build-profiles: missing role file profiles/roles/{bot_id}.md for {bot_id}")
+    role = " ".join(role_file.read_text().split())
     skip = set(bot.get("skip_triggers", []))
     unknown = skip - set(triggers)
     if unknown:

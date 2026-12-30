@@ -11,6 +11,8 @@ Read this before you hand off, merge or run code.
 - Report what changed, the numbers before and after, and anything that needs <OWNER>'s judgment.
 - This covers <OWNER>'s own repos. Ask first for anything outside them, and for deploys that reach other people, deletions, or anything billed beyond flat subscriptions.
 
+Why: the owner reviews results, not each pull request, and CI stays the safety net. See [SOURCES.md](../SOURCES.md).
+
 ## Hand off pattern
 A handoff script (call it `ship`) can automate the loop. The pattern:
 1. Write the task and the outcome spec to two files. Never put a secret value in them.
@@ -28,6 +30,7 @@ Rules around it:
 - Never force-push or rewrite `main`.
 
 ## Prompting agents
+Source: [Georgios Konstantopoulos, "Effective Swarm Riding for Engineers"](https://www.paradigm.xyz/writing/swarms). Only the takes that fit the rules above were adopted.
 - Ask for the ambitious outcome in a short, dense prompt with a measurable target ("make this 10x faster", "test differentially against X and close all gaps"). State boundaries, not steps.
 - Do the simple thing: no extra orchestration or harness tricks without an eval showing they help.
 - Put effort into the environment: deterministic simulation tests and benchmarks over piles of agent-written unit tests. Every bug found becomes a permanent case.

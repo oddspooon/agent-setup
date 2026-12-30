@@ -27,7 +27,7 @@ Write this protocol before any ledger entries, freeze it with `bin/pick-ledger i
 
 ## Missing logs
 
-Count all eligible decision cards across all Bots against ledger entries. If fewer than 80% were logged before <OWNER> picked, the test is **incomplete**, not failed. At the final score, supply the total number of eligible decision cards with `--cards`. Without that number, the script marks coverage as unknown. Bots record missed cards with `pick-ledger missed`.
+Count all eligible decision cards across all Bots against ledger entries. If fewer than 80% were logged before <OWNER> picked, the test is **incomplete**, not failed. At the final score, supply the total number of eligible decision cards with `--cards`. Without that number, the script marks coverage as unknown and the verdict incomplete. Coverage counts the decisions logged from the start of the test through the 60th recorded pick. Bots record missed cards with `pick-ledger missed`.
 
 ## Learning and later stages
 

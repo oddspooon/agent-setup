@@ -20,4 +20,4 @@ Name role files by a short slug (as here) or by the Bot's id in your agent platf
 2. If it is always-on, update `shared.md`. If it is situational, add or edit a trigger in `triggers.md`.
 3. Run `bin/build-profiles`. It fails if an output is too long, or a trigger names a file or section that does not exist.
 4. Apply each `out/<bot>.txt` to that Bot's profile description.
-5. Check for drift: keep a copy of each live profile description in `profiles/live/<bot>.txt` (exported from your platform), and run `bin/build-profiles --check`. It fails while any live profile differs from its generated text, so a rule changed here but not applied is caught.
+5. Check for drift: keep a private copy of each live profile description in `profiles/live/<bot>.txt` (git-ignored; never push it to a public repo) (exported from your platform), and run `bin/build-profiles --check`. It fails while any live profile differs from its generated text, so a rule changed here but not applied is caught.

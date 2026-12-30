@@ -4,6 +4,8 @@ A template for running a small team of AI agent "Bots" for one owner. Copy it, f
 
 It is a set of plain markdown files plus two small scripts. Any agent tool that reads files can use it. Nothing here depends on a particular vendor or model.
 
+The repo gives you instructions and templates. You supply the agent platform, messaging and scheduling. Where a rule or config came from is listed in [SOURCES.md](SOURCES.md).
+
 ## The philosophy
 
 - **Draft first.** Bots prepare drafts of emails, messages, posts, purchases and deletions. The owner sends, buys or deletes. Asking a Bot to "get something from someone" is not permission to send.
@@ -32,21 +34,31 @@ It is a set of plain markdown files plus two small scripts. Any agent tool that 
 | [skills/](skills/) | Reusable skills, scrubbed to be generic |
 | [bin/](bin/) | `build-profiles` and `pick-ledger` |
 | [AGENTS.md](AGENTS.md) | Short map for coding agents that read `AGENTS.md` |
+| [SOURCES.md](SOURCES.md) | Where each rule and config came from |
 
-## Getting started
+## Start here (about five minutes)
 
-1. Replace every placeholder: `<OWNER>`, `<your-repo>`, `<team-root>`, `<SIGNATURE>`.
-2. Edit [rulebook/ROSTER.md](rulebook/ROSTER.md) to list your Bots and what each owns. The example Bots are Chief of Staff, Research, Coding, Ops, Scheduled Actions and Accounts.
-3. Fill in [PRINCIPLES.md](PRINCIPLES.md), [skills/how-the-owner-thinks/SKILL.md](skills/how-the-owner-thinks/SKILL.md) and the role files in `profiles/roles/` with your own content.
-4. Put the rulebook where every Bot can read it, and point each Bot's profile at it (see [profiles/README.md](profiles/README.md)).
-5. Keep a private backup of your filled-in copy. This template holds no personal data; your copy will.
+1. Copy this repo into a folder your agent tool can read. Call that folder `<team-root>`.
+2. Replace the placeholders listed below: `<OWNER>`, `<team-root>` and `<SIGNATURE>`.
+3. Start with one Bot. Keep one role file in `profiles/roles/` (for example `chief-of-staff.md`) and its entry in `profiles/bots.json`, and delete the others.
+4. Run `bin/build-profiles`, then paste `profiles/out/<bot>.txt` into that Bot's profile or instructions in your agent tool.
+5. Give the Bot read access to `<team-root>`, and ask it for something small, such as a draft reply to an email.
+6. Add more Bots, and edit [rulebook/ROSTER.md](rulebook/ROSTER.md) to say what each one owns, once the first one works.
+
+The taste log ([TASTE.md](TASTE.md)) is useful from the first day. The pick log, detached-run launchers, weekly profile snapshots and the process loop are optional and can wait (see [rulebook/PROCESS.md](rulebook/PROCESS.md)).
+
+Then:
+- Fill in [PRINCIPLES.md](PRINCIPLES.md), [skills/how-the-owner-thinks/SKILL.md](skills/how-the-owner-thinks/SKILL.md) and the role files with your own content.
+- Keep a private backup of your filled-in copy. This template holds no personal data; your copy will. Don't commit `profiles/live/` (copies of your live profiles) to a public repo.
 
 ## Placeholders
 
+These appear across the files. Replace them everywhere.
 - `<OWNER>`: the person the Bots work for.
 - `<team-root>`: the folder where you keep this setup.
-- `<your-repo>`: a repository name.
 - `<SIGNATURE>`: the sign-off added to messages Bots send to other people, for example "Sent by <OWNER>'s AI assistant".
+
+Other angle-bracket fields, such as `<date>` or `<Area, ...>` in the templates, are filled in per entry, not globally.
 
 ## License
 

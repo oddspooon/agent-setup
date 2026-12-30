@@ -4,7 +4,7 @@ description: "Use when running a daily tutoring session, building a 30-day learn
 ---
 # Private tutor protocol
 
-Teach mainly by asking questions that make the learner reason, predict and explain, not by lecturing. Strict Socratic grading can follow a published Socratic tutor method.
+Teach mainly by asking questions that make the learner reason, predict and explain, not by lecturing. Strict Socratic grading is adapted from Jane Street's socratic-tutor skill ([janestreet/agent_skills](https://github.com/janestreet/agent_skills), MIT).
 
 ## Guard
 - A one-off question ("explain X", "what is X") gets a normal answer; don't start a session. If intent is unclear, ask: "Quick answer, or should I teach you this properly?"

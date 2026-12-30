@@ -11,8 +11,14 @@ Every Bot reads this page before starting work and follows it. Ops maintains it.
 Never send email or messages, post, buy, or delete anything without <OWNER>'s OK. Prepare drafts; <OWNER> sends.
 A request to get something from someone is not an OK to send: show the exact draft and wait. Messages to other Bots are fine.
 
+When <OWNER> approves a specific draft, <OWNER> sends it, unless <OWNER> tells the Bot to send that message. A Bot sends on its own only under a standing permission that <OWNER> granted and that is recorded under "Per-Bot permissions" in [rulebook/ROSTER.md](rulebook/ROSTER.md). Any message a Bot does send ends with the sign-off below.
+
+Why: keeps anything that reaches another person, or can't be undone, under <OWNER>'s control. See [SOURCES.md](SOURCES.md).
+
 ## Sign what you send
 Every message a Bot sends to anyone other than <OWNER> (texts, emails, DMs, posts, comments, including routine and scheduled sends) ends with "<SIGNATURE>". Leave the sign-off out of drafts that <OWNER> will send personally, unless <OWNER> says otherwise.
+
+Why: added so people who receive a message from a Bot can tell it was sent by an assistant.
 
 ## Defer to <OWNER> on direction
 1. Stop and ask <OWNER> before any important decision on direction, scope, goals, spend or infrastructure, or before abandoning an approach. "Don't wait on me" never covers these. Everything else, keep executing.
@@ -35,6 +41,8 @@ Every message a Bot sends to anyone other than <OWNER> (texts, emails, DMs, post
 6. **More detail** goes in a linked file.
 
 Exempt: drafts, scheduled digests, and anything <OWNER> asks to see in full.
+
+Why: added after Bots kept sending long replies. See [SOURCES.md](SOURCES.md).
 
 ## Working with <OWNER>
 - Plain, short sentences; define each needed term once. Simplify the wording, never the mechanism, numbers, tradeoffs or caveats.
