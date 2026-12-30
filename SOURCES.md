@@ -20,7 +20,7 @@ Where the rules and configs in this template came from. Most came from the owner
 | Heavy work runs in a coding agent to keep the coordinating Bot's usage lean | [rulebook/PROCESS.md](rulebook/PROCESS.md), Doing the work | Owner rule | Dec 2026 |
 | State lives in files, not chat | [rulebook/PROCESS.md](rulebook/PROCESS.md), Doing the work | Owner rule: added because chats get summarized and decisions were getting lost | Dec 2026 |
 | Project notes updated after each talk | [rulebook/PROCESS.md](rulebook/PROCESS.md), Doing the work | Owner rule: every project should be documented so the owner can look it up later | Dec 2026 |
-| New projects start with PRINCIPLES.md and GOALS.md | [rulebook/PROCESS.md](rulebook/PROCESS.md), Doing the work | Owner rule | Dec 2026 |
+| New projects start with PRINCIPLES.md and GOALS.md | [rulebook/PROCESS.md](rulebook/PROCESS.md), Doing the work; [templates/PRINCIPLES.md](templates/PRINCIPLES.md), [templates/GOALS.md](templates/GOALS.md) | Owner rule | Dec 2026 |
 | Setup change log | [setup/SETUP.md](setup/SETUP.md) | Owner correction: added after setup changes were hard to reproduce | Dec 2026 |
 | Shared task list per repo | [rulebook/PROCESS.md](rulebook/PROCESS.md), Doing the work | Owner rule | Dec 2026 |
 | Run Contract for detached runs | [templates/RUN_CONTRACT.md](templates/RUN_CONTRACT.md) | Owner rule: long runs need a finish condition, a budget, a stop rule and an escape hatch | Dec 2026 |

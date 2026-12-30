@@ -30,6 +30,7 @@ The repo gives you instructions and templates. You supply the agent platform, me
 | [setup/SETUP.md](setup/SETUP.md) | Setup change log template |
 | [profiles/](profiles/README.md) | Bot profiles generated from role files, shared rules and triggers |
 | [pick-ledger/](pick-ledger/PROTOCOL.md) | The pick log: protocol, and a small append-only ledger script |
+| [templates/PRINCIPLES.md](templates/PRINCIPLES.md), [templates/GOALS.md](templates/GOALS.md) | Templates every new project starts with before building |
 | [templates/RUN_CONTRACT.md](templates/RUN_CONTRACT.md) | Contract for detached background runs |
 | [skills/](skills/) | Reusable skills, scrubbed to be generic |
 | [bin/](bin/) | `build-profiles` and `pick-ledger` |

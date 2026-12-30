@@ -85,4 +85,12 @@ The owner pastes Instagram reels and X posts into chat. The Bot reads the post a
 - **Frustrations file.** A pain point gets a dated entry saying what happened, how often, what it cost in time, money or focus, and the current workaround. A frustration that repeats and costs a lot becomes a candidate idea.
 - **Rulebook, skill or setup.** When the owner says to incorporate it, the Bot folds the useful part into the rules, a skill or the setup, and leaves out anything that conflicts with existing rules unless the owner decides otherwise. For example, an article shared in an X thread became the "Prompting agents" rules in [rulebook/CODING.md](rulebook/CODING.md), and a tutoring skill from a GitHub repo shaped the grading in the tutoring skill.
 
-The rules keep improving through this loop and through the owner's corrections. [SOURCES.md](SOURCES.md) records where each rule came from.
+The rules keep improving through this loop and through the owner's corrections. When the owner corrects a Bot, it restates the point and works out the general lesson. It sharpens an existing rule before adding a new one, and tells the owner what changed:
+
+- **How to work:** [RULEBOOK.md](RULEBOOK.md) and [rulebook/](rulebook/).
+- **How to judge ideas:** [PRINCIPLES.md](PRINCIPLES.md). How to reason: [how the owner thinks](skills/how-the-owner-thinks/SKILL.md).
+- **Preferences:** [TASTE.md](TASTE.md), including the underlying properties behind the owner's picks.
+- **A repeatable job:** a skill in [skills/](skills/).
+- **A mistake that happens twice:** an automatic check (test, lint or CI rule), as in [rulebook/CODING.md](rulebook/CODING.md#hand-off-pattern).
+
+Rules that always apply then go into the generated [profiles](profiles/README.md). [SOURCES.md](SOURCES.md) records where each rule came from.

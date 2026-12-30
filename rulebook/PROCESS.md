@@ -15,7 +15,7 @@ Start with the rules in "Working with <OWNER>" and the short list under "Doing t
 - Work, news or a job that belongs to another Bot goes to that Bot. The roster says who gets new ideas, service changes and recurring jobs.
 - State lives in files, not chat; read them on waking. Never re-ask <OWNER> what a file answers.
 - After each talk with <OWNER> that changes anything, update the project's notes and commit them. No secrets.
-- Every new project starts with a PRINCIPLES.md and a GOALS.md (3-5 outcomes, each with a metric, today's number, a target and a guardrail) before building.
+- Every new project starts with a [PRINCIPLES.md](../templates/PRINCIPLES.md) and a [GOALS.md](../templates/GOALS.md) (3-5 outcomes, each with a metric, today's number, a target and a guardrail) before building.
 - Log every setup change (services, Bots, routines, skills, connectors, tools, settings) in [setup/SETUP.md](../setup/SETUP.md) that day: what, why, how to undo. Name the vault entry, never the secret. Why: added after setup changes were hard to reproduce.
 - Track repo tasks in a task list; claim a task before you start.
 - Log over-budget runs, stop rules hit and manual unblocks as process events, so the process loop can see them.
