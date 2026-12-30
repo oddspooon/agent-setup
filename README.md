@@ -2,7 +2,7 @@
 
 A template for running a small team of AI agent "Bots" for one owner. Copy it, fill in the placeholders, and adapt the rules to your own taste.
 
-It is a set of plain markdown files plus two small scripts. Any agent tool that reads files can use it. Nothing here depends on a particular vendor or model.
+It is a set of plain markdown files plus two small scripts. Any agent tool that reads files can use it. The rules are vendor-neutral: they don't depend on a particular vendor or model. [STACK.md](STACK.md) shows one working stack, with Grok Bot, Claude Code, Codex, Linear and the other tools behind it.
 
 The repo gives you instructions and templates. You supply the agent platform, messaging and scheduling. Where a rule or config came from is listed in [SOURCES.md](SOURCES.md).
 
@@ -34,6 +34,7 @@ The repo gives you instructions and templates. You supply the agent platform, me
 | [skills/](skills/) | Reusable skills, scrubbed to be generic |
 | [bin/](bin/) | `build-profiles` and `pick-ledger` |
 | [AGENTS.md](AGENTS.md) | Short map for coding agents that read `AGENTS.md` |
+| [STACK.md](STACK.md) | The reference stack: the tools in one working setup, and what to swap in |
 | [SOURCES.md](SOURCES.md) | Where each rule and config came from |
 
 ## Start here (about five minutes)
